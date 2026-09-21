@@ -6,6 +6,11 @@
   "prHourlyLimit": 1,
   "prConcurrentLimit": 5,
   "osvVulnerabilityAlerts": true,
+  "lockFileMaintenance": {
+    "description": "Haftada bir lockfile'i bastan uretir -> ALT (transitive) bagimliliklar izin verilen en yeni surume cekilir. Renovate normal PR'larla yalniz dogrudan bagimliliklara dokunur; transitive aciklar (21 Eylul 2026: borakdev-www'de 23 acik uyarinin 21'i, chord'da 4'un 4'u) bu PR ile kapanir.",
+    "enabled": true,
+    "schedule": ["before 6am on monday"]
+  },
   "packageRules": [
     {
       "description": "Tum non-major (minor/patch/digest) guncellemeleri TEK PR'da grupla -> mail/PR yagmuru azalir",
@@ -16,6 +21,11 @@
       "description": "Major'lar Dependency Dashboard onayinda bekler (otomatik PR/mail YOK)",
       "matchUpdateTypes": ["major"],
       "dependencyDashboardApproval": true
+    },
+    {
+      "description": "Flutter SDK'nin kendi Gradle eklentisi: hicbir registry'de yok, SDK icinden includeBuild ile gelir. Renovate arayip 'package lookup failure' veriyordu (chord_ios, 21 Eylul 2026). SDK surumuyle birlikte guncellenir.",
+      "matchPackageNames": ["dev.flutter.flutter-plugin-loader"],
+      "enabled": false
     }
   ],
   "vulnerabilityAlerts": {
