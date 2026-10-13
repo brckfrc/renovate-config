@@ -13,6 +13,7 @@ Repo köküne `renovate.json`:
 ## Politika (`default.json`)
 - **non-major (minor/patch/digest)** → tek "non-major updates" PR'ı (gruplanmış, az gürültü).
 - **major** → Dependency Dashboard onayında bekler (otomatik PR/mail yok).
+- **Python Docker imajının minor sürümü** (`python:3.14` → `3.15`) → gruba girmez, Dependency Dashboard onayında bekler: yeni Python sürümü yeni bir ABI'dır, C eklentili paketlerin wheel'leri gecikir ve slim imajda build kırılır. Onaylamadan önce bağımlılıkların yeni sürüm için wheel yayınladığını kontrol et. Digest güncellemeleri gruplu kalır.
 - **güvenlik açığı** → İSTİSNA: major olsa bile onay beklemeden HEMEN PR (`vulnerabilityAlerts`), `security` etiketli, öncelikli.
 - **lockfile bakımı** → haftada bir (pazartesi 06:00'dan önce, İstanbul saati) lockfile baştan üretilir; *transitive* bağımlılıklardaki açıklar böyle kapanır (normal PR'lar yalnız doğrudan bağımlılıklara dokunur). Elle tetiklemek için repo'nun Dependency Dashboard'unda "lock file maintenance" kutusu.
 - **Flutter `dev.flutter.flutter-plugin-loader`** → kapalı (SDK'nın içinden gelir, hiçbir registry'de yok; "package lookup failure" üretiyordu).

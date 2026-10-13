@@ -23,6 +23,14 @@
       "dependencyDashboardApproval": true
     },
     {
+      "description": "Python minor surumu (3.14 -> 3.15) yeni bir ABI demek: C eklentili paketlerin wheel'leri haftalar sonra gelir, slim imajda derleyici olmadigi icin build kirilir (13 Ekim 2026: brotli'nin cp315 wheel'i yoktu, deploy dustu). Bu yuzden non-major grubundan ayrilir ve Dependency Dashboard onayinda bekler. Ayni etiketin digest guncellemeleri gruplu kalir.",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["python", "docker.io/python", "docker.io/library/python"],
+      "matchUpdateTypes": ["minor"],
+      "groupName": null,
+      "dependencyDashboardApproval": true
+    },
+    {
       "description": "Flutter SDK'nin kendi Gradle eklentisi: hicbir registry'de yok, SDK icinden includeBuild ile gelir. Renovate arayip 'package lookup failure' veriyordu (chord_ios, 21 Eylul 2026). SDK surumuyle birlikte guncellenir.",
       "matchPackageNames": ["dev.flutter.flutter-plugin-loader"],
       "enabled": false
