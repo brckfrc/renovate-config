@@ -18,6 +18,12 @@
       "groupName": "non-major updates"
     },
     {
+      "description": "Yeni surumler 3 gun bekler: hemen geri cekilen/hatali surumler (npm 72 saat unpublish penceresi) PR'a girmez, ve acik grup PR'i guncellenmeden merge edilince pes pese yeni PR acilmasi azalir. Yayin tarihi olmayan guncellemeler (ornegin ':latest' imaj digest'leri, GHCR) yasa gore olculemez; varsayilan 'timestamp-required' onlari SURESIZ bekletirdi, 'timestamp-optional' onlari eskisi gibi hemen getirir. Guvenlik PR'lari etkilenmez (vulnerabilityAlerts varsayilani minimumReleaseAge: null).",
+      "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
+      "minimumReleaseAge": "3 days",
+      "minimumReleaseAgeBehaviour": "timestamp-optional"
+    },
+    {
       "description": "Major'lar Dependency Dashboard onayinda bekler (otomatik PR/mail YOK)",
       "matchUpdateTypes": ["major"],
       "dependencyDashboardApproval": true
@@ -37,8 +43,9 @@
     }
   ],
   "vulnerabilityAlerts": {
-    "description": "ISTISNA: guvenlik acigi olan guncellemeler onay BEKLEMEDEN hemen PR olur (major olsa bile)",
+    "description": "ISTISNA: guvenlik acigi olan guncellemeler onay BEKLEMEDEN hemen PR olur (major olsa bile); takvim, saatlik limit ve minimumReleaseAge uygulanmaz. PR repo sahibine atanir -> GitHub izleme ayarindan bagimsiz bildirim (mail/mobil) gelir. Otomatik merge YOK.",
     "labels": ["security"],
+    "assignees": ["brckfrc"],
     "dependencyDashboardApproval": false,
     "prPriority": 10
   }
