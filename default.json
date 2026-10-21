@@ -43,10 +43,9 @@
     }
   ],
   "vulnerabilityAlerts": {
-    "description": "ISTISNA: guvenlik acigi olan guncellemeler onay BEKLEMEDEN hemen PR olur (major olsa bile); takvim, saatlik limit ve minimumReleaseAge uygulanmaz. PR repo sahibine atanir -> GitHub izleme ayarindan bagimsiz bildirim (mail/mobil) gelir. Otomatik merge YOK.",
+    "description": "ISTISNA: guvenlik acigi olan guncellemeler onay BEKLEMEDEN hemen PR olur (major olsa bile); takvim, saatlik limit ve minimumReleaseAge uygulanmaz. PR repo sahibine atanir -> GitHub izleme ayarindan bagimsiz bildirim (mail/mobil) gelir. Otomatik merge YOK. prPriority bilerek yok: guvenlik PR'lari zaten PR limitlerine takilmaz (kendi butceleri sinirsiz), siralamaya gerek yok; validator da burada uyari veriyordu.",
     "labels": ["security"],
     "assignees": ["brckfrc"],
-    "dependencyDashboardApproval": false,
-    "prPriority": 10
+    "dependencyDashboardApproval": false
   }
 }
