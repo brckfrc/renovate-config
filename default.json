@@ -40,6 +40,32 @@
       "description": "Flutter SDK'nin kendi Gradle eklentisi: hicbir registry'de yok, SDK icinden includeBuild ile gelir. Renovate arayip 'package lookup failure' veriyordu (chord_ios, 21 Eylul 2026). SDK surumuyle birlikte guncellenir.",
       "matchPackageNames": ["dev.flutter.flutter-plugin-loader"],
       "enabled": false
+    },
+    {
+      "description": "Self-hosted Supabase imaj imaj guncellenmez: imajlar yalniz birlikte denenmis bir surum olarak, resmi update.sh ile topluca degisir. Bu yuzden supabase/ klasorundeki compose ve Dockerfile imajlarina dokunulmaz.",
+      "matchManagers": ["docker-compose", "dockerfile"],
+      "matchFileNames": ["supabase/**"],
+      "enabled": false
+    },
+    {
+      "description": "Yeni self-hosted Supabase surumu yalniz HABER verir: Dependency Dashboard'da onay bekler, PR acilmaz. Kutucuk ISARETLENMEZ, cunku PR yalniz surum damgasini degistirir, imajlari degil; guncelleme update.sh ile yapilir.",
+      "matchManagers": ["custom.regex"],
+      "matchDepNames": ["supabase self-hosted"],
+      "groupName": null,
+      "dependencyDashboardApproval": true
+    }
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "supabase/.supabase-version icindeki ref=self-hosted/vX.Y.Z satirini resmi depo etiketleriyle karsilastirir",
+      "managerFilePatterns": ["/^supabase/\\.supabase-version$/"],
+      "matchStrings": ["ref=self-hosted/v(?<currentValue>\\d+\\.\\d+\\.\\d+)"],
+      "depNameTemplate": "supabase self-hosted",
+      "packageNameTemplate": "https://github.com/supabase/supabase",
+      "datasourceTemplate": "git-tags",
+      "extractVersionTemplate": "^self-hosted/v(?<version>.+)$",
+      "versioningTemplate": "semver"
     }
   ],
   "vulnerabilityAlerts": {
